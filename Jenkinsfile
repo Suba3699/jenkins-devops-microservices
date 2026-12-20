@@ -1,5 +1,7 @@
 pipeline {
-    agent { docker { image 'maven:3.10.3'}}
+    agent { docker { image 'maven:3.10.3'}  
+            args "--entrypoint=''"
+}
         
     environment {
         dockerHome = tool 'myDocker'
