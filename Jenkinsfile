@@ -1,5 +1,10 @@
 pipeline {
-    agent any
+    agent {
+    docker {
+        image 'maven:3.8.8-eclipse-temurin-8'
+        args "--entrypoint=''"
+    }
+}
     environment {
         dockerHome = tool 'myDocker'
         mavenHome = tool 'myMaven'
