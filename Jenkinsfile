@@ -1,10 +1,5 @@
 pipeline {
-    agent {
-         docker { 
-            image 'maven:3.8.8-eclipse-temurin-8'
-            args "--entrypoint=''"
-         }
-        
+    agent any
     environment {
         dockerHome = tool 'myDocker'
         mavenHome = tool 'myMaven'
@@ -52,5 +47,4 @@ pipeline {
                 echo "I run when u fail"
             }
     }
-  }
-}
+ }
