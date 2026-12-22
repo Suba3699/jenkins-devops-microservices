@@ -1,18 +1,15 @@
 pipeline {
-    agent {
-    docker {
-        image 'maven:3.8.8-eclipse-temurin-8'
-        args "--entrypoint=''"
-    }
-}
+    agent any
     environment {
+        dockerHome = tool 'myDocker'
         mavenHome = tool 'myMaven'
+        PATH = "$dockerHome/bin:$mavenHome/bin:$PATH"
     }
     stages {
         stage('Checkout') {
             steps {
-                echo "Build"
                 sh "mvn --version"
+                sh "docker version"
                 echo "BUILD_NUMBER - $env.BUILD_NUMBER"
                 echo "BUILD_ID - $env.BUILD_ID"
                 echo "BUILD_TAG - $env.BUILD_TAG"
@@ -33,6 +30,23 @@ pipeline {
         stage ('Integration Test') {
             steps {
                 sh "mvn failsafe:integration-test failsafe:verify"
+            }
+        }
+        stage ('Build Docker Image') {
+            steps {
+                script{
+                    dockerImage=docker.build("suba3699/hello-world-python:${env.BUILD_TAG}")
+                }
+            }
+        }
+        stage ('Push Docker Image') {
+            steps {
+                script{
+                    docker.withRegistry('', 'dockerhub') {
+                        dockerImage.push();
+                        dockerImage.push('latest');
+                    }
+                }
             }
         }
     }
