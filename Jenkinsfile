@@ -2,6 +2,8 @@ pipeline {
     agent any
 
     environment {
+        MAVEN_HOME = tool 'myMaven'
+        PATH = "${env.MAVEN_HOME}/bin:${env.PATH}"
         DOCKER_IMAGE = 'suba3699/hello-world-python'
     }
 
