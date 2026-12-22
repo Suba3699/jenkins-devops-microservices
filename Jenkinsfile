@@ -19,7 +19,6 @@ pipeline {
         }
         stage ('Compile') {
             steps {
-                sh 'mvn org.apache.maven.plugins:maven-dependency-plugin:3.8.1:tree -Dverbose -Dincludes=com.sun.xml.bind:jaxb-osgi'
                 sh "mvn clean compile"
             }
         }
