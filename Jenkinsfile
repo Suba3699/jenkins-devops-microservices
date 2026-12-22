@@ -2,13 +2,11 @@ pipeline {
     agent any
     environment {
         dockerHome = tool 'myDocker'
-        mavenHome = tool 'myMaven'
-        PATH = "$dockerHome/bin:$mavenHome/bin:$PATH"
+        PATH = "${dockerHome}/bin:${env.PATH}"
     }
     stages {
         stage('Checkout') {
             steps {
-                sh "mvn --version"
                 sh "docker version"
                 echo "BUILD_NUMBER - $env.BUILD_NUMBER"
                 echo "BUILD_ID - $env.BUILD_ID"
@@ -18,16 +16,35 @@ pipeline {
             }
         }
         stage ('Compile') {
+            agent {
+                docker {
+                    image 'maven:3.8.8-eclipse-temurin-8'
+                    args "--entrypoint=''"
+                }
+            }
             steps {
+                sh 'mvn --version'
                 sh "mvn clean compile"
             }
         }
         stage ('Test') {
+            agent {
+                docker {
+                    image 'maven:3.8.8-eclipse-temurin-8'
+                    args "--entrypoint=''"
+                }
+            }
             steps {
                 sh "mvn test"
             }
         }
         stage ('Integration Test') {
+            agent {
+                docker {
+                    image 'maven:3.8.8-eclipse-temurin-8'
+                    args "--entrypoint=''"
+                }
+            }
             steps {
                 sh "mvn failsafe:integration-test failsafe:verify"
             }
