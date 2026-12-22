@@ -19,6 +19,7 @@ pipeline {
         }
         stage ('Compile') {
             steps {
+                sh 'mvn dependency:tree -Dverbose -Dincludes=com.sun.xml.bind:jaxb-osgi'
                 sh "mvn clean compile"
             }
         }
