@@ -32,7 +32,7 @@ pipeline {
         }
         stage ('Integration Test') {
             steps {
-                sh "mvn failsafe:Integration-Test failsafe:verify"
+                sh "mvn failsafe:integration-test failsafe:verify"
             }
         }
     }
